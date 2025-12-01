@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الدعم عن بعد.. رؤية .. متابعة .. تمكين</title>
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- خط Cairo مع دعم للغة العربية -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+        body {
+            font-family: 'Cairo', 'Inter', sans-serif;
+            background-color: #f7f9fc; /* خلفية رمادية فاتحة جداً */
+        }
+        
+        /* -- ألوان الهوية الجديدة -- */
+        :root {
+            --color-dark-blue: #005A9C;  /* أزرق داكن */
+            --color-light-blue: #00AEEF; /* أزرق فاتح */
+            --color-purple: #662D91;     /* بنفسجي */
+            --color-grey: #6D6E71;      /* رمادي */
+        }
+
+        /* تصميم زر التبويب النشط (استخدام اللون البنفسجي) */
+        .tab-btn.active {
+            background-color: transparent;
+            color: var(--color-purple); /* بنفسجي */
+            font-weight: 700;
+            border-bottom-color: var(--color-purple); /* خط بنفسجي سميك */
+            box-shadow: none;
+        }
+        
+        /* إخفاء المحتوى غير النشط */
+        .tab-content {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+        .tab-content.active {
+            display: block;
+            opacity: 1;
+        }
+
+        /* تنسيق الجداول */
+        .plan-table th, .plan-table td {
+            padding: 12px;
+            text-align: right;
+            border: 1px solid #e5e7eb;
+            vertical-align: top;
+        }
+        .plan-table th {
+            background-color: #f3f4f6;
+            font-weight: 700;
+            color: #1f2937;
+        }
+        .plan-table tr:nth-child(even) {
+            background-color: #f9fafb;
+        }
+        
+        /* تنسيق القوائم النقطية داخل الجداول */
+        .plan-list {
+            list-style: disc;
+            padding-right: 1.5rem;
+            margin-top: 0.5rem;
+            line-height: 1.6;
+        }
+        
+        /* تنسيق قائمة المهام للأداة الثانية */
+        .tool-tasks-list {
+            list-style: decimal; /* ترقيم 1, 2, 3 */
+            padding-right: 1.5rem;
+            margin-top: 0.75rem;
+            space-y: 0.5rem;
+        }
+        
+        /* --- أنماط الرسوم البيانية للوحة البيانات --- */
+
+        /* الرسم البياني الإجمالي للمدارس (40 مدرسة) */
+        .total-chart-container {
+            width: 140px;
+            height: 140px;
+            position: relative;
+        }
+        
+        .total-chart-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 15px solid #e5e7eb;
+            box-sizing: border-box;
+            /* اللون الأخضر من الصورة الأصلية */
+            background: conic-gradient(#00A651 40%, #e5e7eb 40%); 
+        }
+        
+        .total-chart-inner {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            color: #00A651; /* أخضر */
+        }
+
+        /* دوائر التقدم للمستويات (تمثل 70% كخلفية) */
+        .level-ring {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            /* تعبئة 70% بلون مخصص */
+            background: conic-gradient(var(--ring-color) 70%, #e5e7eb 0); 
+        }
+
+        .level-ring::before {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background-color: white;
+            border-radius: 50%;
+        }
+
+        .level-ring-text {
+            position: relative;
+            z-index: 10;
+            font-size: 2rem; /* تكبير الخط للعدد */
+            font-weight: bold;
+            color: #4b5563; /* Gray-700 */
+        }
+        
+        /* تنسيق تفصيل البنين والبنات */
+        .level-breakdown {
+            margin-top: 0.75rem; /* 12px */
+            text-align: center;
+            font-size: 0.875rem; /* 14px */
+            color: #4B5563; /* gray-600 */
+        }
+        .level-breakdown span {
+            font-weight: 600; /* semibold */
+            color: #1F2937; /* gray-800 */
+        }
+
+        /* --- تنسيق القوائم القابلة للطي (Accordion) --- */
+        details > summary {
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+        
+        /* دوران الأيقونة عند الفتح */
+        details[open] .accordion-icon {
+            transform: rotate(180deg);
+        }
+        
+        /* تأثير ظهور المحتوى */
+        details[open] summary ~ * {
+            animation: slideDown 0.3s ease-in-out;
+        }
+        
+        @keyframes slideDown {
+            0% { opacity: 0; transform: translateY(-10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        
+    </style>
+</head>
+<body class="p-4 sm:p-8">
+
+    <div class="max-w-6xl mx-auto">
+        <!-- العنوان الرئيسي (تم تغيير الخلفية إلى درجات النيلي) -->
+        <header class="text-center mb-4 bg-indigo-900 rounded-xl shadow-lg border-b-4 border-indigo-500">
+            <div class="p-4 pb-4">
+                <h1 class="text-3xl sm:text-4xl font-extrabold text-white">
+                    الدعم عن بعد
+                </h1>
+                <p class="text-xl sm:text-2xl font-semibold mt-2 text-indigo-200">
+                    رؤية .. متابعة .. تمكين
+                </p>
+                <div class="mt-4">
+                    <p class="text-lg font-medium text-indigo-300">منسقة الدعم عن بعد</p>
+                    <p class="text-xl sm:text-2xl font-bold text-white mt-1">أريج عبدالله الأحمدي</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- منطقة التبويبات (خارج Header، كشريط مستقل) -->
+        <div class="bg-white rounded-xl shadow-md mb-8 p-1 sm:p-2">
+            <div id="tabs-container" class="flex flex-wrap justify-center">
+                <!-- الأزرار ستُنشأ هنا بواسطة JavaScript -->
+            </div>
+        </div>
+
+        <!-- محتوى التبويبات (Tab Content) -->
+        <div id="content-area" class="space-y-6">
+
+            <!-- 1. الهدف العام -->
+            <div id="tab-الهدف العام" class="tab-content bg-white p-6 rounded-xl shadow-lg active">
+                <h2 class="text-2xl font-bold mb-4 border-b pb-2" style="color: var(--color-dark-blue);">الهدف العام</h2>
+                <p class="text-lg text-gray-700 mt-4 leading-relaxed">
+                    تمكين مقدمي خدمات دعم التميز المدرسي عن بُعد من تنفيذ الأدوار الإشرافية بفاعلية وكفاءة، بما يُسهم في تحسين أداء المدارس المستفيدة في ضوء النموذج الإشرافي 1446هـ.
+                </p>
+            </div>
+
+            <!-- 2. الأهداف التفصيلية -->
+            <div id="tab-الأهداف التفصيلية" class="tab-content bg-white p-6 rounded-xl shadow-lg">
+                <h2 class="text-2xl font-bold mb-4 border-b pb-2" style="color: var(--color-dark-blue);">الأهداف التفصيلية</h2>
+                <ul class="text-lg text-gray-700 mt-4 space-y-3 list-disc pr-8">
+                    <li class="pl-2">تمكين مقدمي خدمات دعم التميز المدرسي من أداء الأدوار الإشرافية عن بُعد بكفاءة وجودة مهنية عالية.</li>
+                    <li class="pl-2">تمكين مقدمي خدمات دعم التميز المدرسي من توظيف التواصل الفعّال عن بُعد لبناء شراكة مهنية محفزة على التطوير والتحسين الذاتي داخل المدرسة.</li>
+                    <li class="pl-2">تمكين مقدمي خدمات دعم التميز المدرسي من توظيف أدوات الدعم الإشرافي الرقمي بفاعلية تضمن تنوع القنوات وجودة التواصل مع المدارس.</li>
+                    <li class="pl-2">تمكين مقدمي خدمات دعم التميز المدرسي من استخدام أدوات رقمية متنوعة لتحليل البيانات وتقديم التغذية الراجعة بما يعزز مهاراتهم في بناء قرارات تطويرية مبنية على بيانات دقيقة داخل المدارس المستفيدة.</li>
+                    <li class="pl-2">تمكين مقدمي خدمات دعم التميز المدرسي من بناء وتنفيذ إجراءات تطويرية نوعية مستندة إلى نتائج تحليل الفجوات، بما يضمن تحويلها إلى ممارسات قابلة للقياس داخل المدارس.</li>
+                    <li class="pl-2">تطوير آليات رقمية للمتابعة والتوثيق تتيح قياس الأثر وتحليل جودة الدعم الإشرافي المقدم للمدارس.</li>
+                </ul>
+            </div>
+
+            <!-- 3. خطة الدعم عن بعد -->
+            <div id="tab-خطة الدعم عن بعد" class="tab-content bg-white p-6 rounded-xl shadow-lg">
+                <h2 class="text-2xl font-bold mb-6 border-b pb-2" style="color: var(--color-dark-blue);">خطة الدعم عن بعد</h2>
+                
+                <!-- القسم 1: الملخص التنفيذي (قابل للطي) -->
+                <details class="group border border-gray-200 rounded-lg mb-4 bg-white shadow-sm open:ring-2 open:ring-opacity-50" style="--tw-ring-color: var(--color-light-blue);">
+                    <summary class="flex justify-between items-center p-4 cursor-pointer bg-gray-50 hover:bg-gray-100 rounded-lg transition select-none">
+                        <h3 class="text-xl font-bold text-gray-700 flex items-center">
+                            <span class="w-2 h-8 rounded-full ml-3" style="background-color: var(--color-light-blue);"></span>
+                            الملخص التنفيذي
+                        </h3>
+                        <!-- أيقونة السهم -->
+                        <svg class="accordion-icon w-6 h-6 text-gray-500 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </summary>
+                    <div class="p-6 border-t border-gray-200">
+                        <p class="text-lg text-gray-700 leading-relaxed">
+                            في ضوء النموذج الإشرافي الذي يركّز على تمكين المدرسة من تنفيذ ممارساتها الإشرافية ذاتيًا، تظهر الحاجة إلى تنظيم وتطوير آلية تقديم خدمات دعم التميز المدرسي عن بُعد بهدف رفع كفاءة الأداء وتحقيق الأثر في مجالات التدريس، نواتج التعلم، التوجيه الطلابي، والأنشطة.
+                        </p>
+                        <p class="text-lg text-gray-700 leading-relaxed mt-2">
+                            تستهدف هذه الخطة دعم مقدمي خدمة دعم التميز المدرسي بتقديم تلك الخدمات عن بُعد، من خلال منهجية إشرافية مبنية على تحليل واقع المدارس، وبناء خطط تحسين نوعية، واستخدام أدوات تقنية، مع قياس الأثر وتوثيق المخرجات.
+                        </p>
+                        <p class="text-lg text-gray-700 leading-relaxed mt-2">
+                            وقد تم إعداد هذه الخطة لتكون إطارًا عمليًا وقابلًا للتنفيذ، وتحتوي على أهداف واضحة، مراحل محددة، أدوات متابعة، تضمن جودة الدعم المقدم للمدارس.
+                        </p>
+                        <p class="text-lg text-gray-700 leading-relaxed mt-2">
+                            تهدف الخطة إلى تقديم دعم إشرافي ذي أثر واضح، يسهم في تحسين نتائج المدارس المستهدفة، وتعزيز مبدأ التمكين المهني، وتجويد أدوات الدعم الإشرافي الرقمي بما يتماشى مع مستهدفات رؤية المملكة 2030 في تحسين جودة التعليم.
+                        </p>
+                    </div>
+                </details>
+
+                <!-- القسم 2: المنهجية العلمية (قابل للطي) -->
+                <details class="group border border-gray-200 rounded-lg mb-4 bg-white shadow-sm open:ring-2 open:ring-opacity-50" style="--tw-ring-color: var(--color-purple);">
+                    <summary class="flex justify-between items-center p-4 cursor-pointer bg-gray-50 hover:bg-gray-100 rounded-lg transition select-none">
+                        <h3 class="text-xl font-bold text-gray-700 flex items-center">
+                            <span class="w-2 h-8 rounded-full ml-3" style="background-color: var(--color-purple);"></span>
+                            المنهجية العلمية المتبعة في بناء الخطة
+                        </h3>
+                        <svg class="accordion-icon w-6 h-6 text-gray-500 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </summary>
+                    <div class="p-6 border-t border-gray-200">
+                        <p class="text-lg text-gray-700 leading-relaxed mb-4">
+                            تم اعتماد منهجية **التخطيط المنطقي (Logic Model)** لبناء هذه الخطة، وهي منهجية علمية تركز على الربط بين الموارد والأنشطة والمخرجات والنتائج المتوقعة، لضمان تحقيق الأثر المطلوب.
+                        </p>
+                        
+                        <!-- جدول عناصر التخطيط المنطقي -->
+                        <div class="mt-4 overflow-x-auto">
+                            <table class="w-full plan-table rounded-lg overflow-hidden text-sm sm:text-base">
+                                <thead>
+                                    <tr>
+                                        <th class="w-1/4">المكون</th>
+                                        <th class="w-3/4">التوصيف في نطاق الخطة</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="font-semibold" style="color: var(--color-dark-blue);">المدخلات (Inputs)</td>
+                                        <td>تعتمد هذه الخطة على مدخلات بشرية وتنظيمية وتقنية، تشمل: مقدمي خدمة دعم التميز المدرسي، نتائج تقويم الأداء المدرسي، لوحة أداء المدارس المستهدفة، الأدلة الوزارية والنماذج المعتمدة، أدوات رقمية، وآلية تنفيذ واضحة تضمن تقديم الدعم الإشرافي عن بُعد بكفاءة وجودة عالية.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="font-semibold" style="color: var(--color-dark-blue);">الأنشطة (Activities)</td>
+                                        <td>تمكين مقدمي خدمات دعم التميز المدرسي من أهم الممارسات الإشرافية الرقمية، وتشمل: تحليل الواقع المدرسي باستخدام أدوات رقمية، تقديم الدعم عن بعد عبر منصات تفاعلية، التوثيق باستخدام النماذج الإلكترونية، تقديم التغذية الراجعة، تبادل الخبرات المهنية، قياس الأثر، ورفع التقارير وفق النماذج المعتمدة. وتهدف هذه الممارسات إلى تعزيز جودة الدعم وضمان تحقيق نتائج ملموسة على أداء المدارس المستهدفة.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="font-semibold" style="color: var(--color-dark-blue);">المخرجات (Outputs)</td>
+                                        <td>تتمثل مخرجات تنفيذ الخطة في إنتاج وثائق وتقارير توثق عمليات الدعم المقدمة، وتشمل: عدد خطط الدعم المنفذة، تقارير أسبوعية دورية، لقاءات إشرافية رقمية موثقة، تغذية راجعة، استبانات، ونماذج تعكس التقدم في الأداء، بما يسهم في بناء سجل إشرافي رقمي متكامل يدعم جودة الممارسات الإشرافية.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="font-semibold" style="color: var(--color-dark-blue);">النتائج (Outcomes)</td>
+                                        <td>تُسهم الخطة في تحقيق مجموعة من النتائج على المدى القصير والمتوسط، من أبرزها: رفع كفاءة مقدمات خدمات دعم التميز المدرسي في تنفيذ الأدوار الإشرافية الرقمية، تحسّن جودة الدعم المقدم للمدارس، توحيد أدوات التوثيق والمتابعة، تعزيز التواصل المهني بين المشرفات والمدارس، مما ينعكس إيجابًا على تحسين الأداء المدرسي في المجالات المستهدفة.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="font-semibold" style="color: var(--color-dark-blue);">الأثر (Impact)</td>
+                                        <td>يتمثل الأثر البعيد المدى للخطة في تعزيز جودة الممارسات الإشرافية الرقمية، ورفع جاهزية المدارس المستهدفة لتحقيق مؤشرات النموذج الإشرافي، ودعم التمكين المهني المستدام للمشرفات مقدمات خدمات دعم التميز المدرسي، مما يُسهم في تحسين نواتج التعلم، وتقليص الفجوة بين أداء المدارس، وتشكيل نموذج إشرافي رقمي فاعل يواكب توجهات التعليم في ضوء رؤية المملكة 2030.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- القسم 3: مراحل تنفيذ الخطة (قابل للطي) -->
+                <details class="group border border-gray-200 rounded-lg mb-4 bg-white shadow-sm open:ring-2 open:ring-opacity-50" style="--tw-ring-color: var(--color-dark-blue);">
+                    <summary class="flex justify-between items-center p-4 cursor-pointer bg-gray-50 hover:bg-gray-100 rounded-lg transition select-none">
+                        <h3 class="text-xl font-bold text-gray-700 flex items-center">
+                            <span class="w-2 h-8 rounded-full ml-3" style="background-color: var(--color-dark-blue);"></span>
+                            مراحل تنفيذ الخطة
+                        </h3>
+                        <svg class="accordion-icon w-6 h-6 text-gray-500 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </summary>
+                    <div class="p-6 border-t border-gray-200">
+                         <!-- جدول مراحل التنفيذ -->
+                        <div class="overflow-x-auto">
+                            <table class="w-full plan-table rounded-lg overflow-hidden text-sm sm:text-base">
+                                <thead>
+                                    <tr>
+                                        <th class="w-1/5">المرحلة</th>
+                                        <th class="w-3/5">إجراءات التنفيذ</th>
+                                        <th class="w-1/5">الوسائل والأدوات</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- المرحلة 1: الانطلاق -->
+                                    <tr>
+                                        <td class="font-semibold" style="color: var(--color-dark-blue);">الانطلاق من مخرجات تصنيف المدارس وخطة الإسناد</td>
+                                        <td>بناء لوحة أداء إلكترونية (Dashboard) للمدارس المستهدفة.</td>
+                                        <td>تصنيف المدارس، خطة الاسناد، لوحة أداء الكترونية.</td>
+                                    </tr>
+
+                                    <!-- المرحلة 2: تنفيذ الدعم -->
+                                    <tr>
+                                        <td class="font-semibold" style="color: var(--color-dark-blue);" rowspan="2">تنفيذ الدعم</td>
+                                        <td>
+                                            <p class="font-bold mb-1 text-gray-800">تمهيد البيئة الرقمية للعمل:</p>
+                                            <ul class="plan-list">
+                                                <li>إعداد مجلد إلكتروني مشترك يحتوي: الأدلة والنماذج الوزارية - ملفات الدعم المساندة.</li>
+                                            </ul>
+                                            <p class="font-bold mt-3 mb-1 text-gray-800">تمكين مقدمي خدمات دعم التميز المدرسي بالأدوات الرقمية:</p>
+                                            <ul class="plan-list">
+                                                <li>توضيح أدوات الإشراف الرقمي التفاعلية لتقديم دعم اشرافي عن بُعد.</li>
+                                                <li>تصميم قوالب ونماذج لتيسير العمل.</li>
+                                            </ul>
+                                            <p class="font-bold mt-3 mb-1 text-gray-800">دعم التفاعل مع المدارس:</p>
+                                            <ul class="plan-list">
+                                                <li>توفير بطاقة دعم مرجعية لكل مدرسة تتضمن: بيانات المدرسة - المستوى التصنيفي - أهم فرص التحسين - نقاط القوة.</li>
+                                            </ul>
+                                            <p class="font-bold mt-3 mb-1 text-gray-800">تمكين مقدمي خدمات دعم التميز المدرسي من تقديم دعم إشرافي فعّال دون الحاجة للتواجد الميداني من خلال:</p>
+                                            <ul class="plan-list">
+                                                <li>استثمار نموذج التغذية الراجعة المبني على الأسئلة المفتوحة.</li>
+                                                <li>بناء خطط دعم عملية قابلة للتطبيق.</li>
+                                                <li>تمكين المعلمين من تطوير أدائهم من خلال التوجيه الرقمي.</li>
+                                                <li>قيادة التعلم من خلف الشاشة (الدروس التطبيقية – مجتمعات التعلم المهنية).</li>
+                                            </ul>
+                                        </td>
+                                        <td class="text-sm">
+                                            عروض تقديمي، منصة رقمية، النماذج والأدلة الوزارية، بطاقات دعم مرجعية، قوالب، نموذج خطة دعم، بطاقة تقييم، استبانة، نموذج التغذية الراجعة المهنية.
+                                        </td>
+                                    </tr>
+
+                                    <!-- تكملة المرحلة 2 -->
+                                    <tr>
+                                        <td>
+                                            <p class="font-bold mb-1 text-gray-800">التعلم المهني المستند إلى البيانات “Data-Informed Professional Learning”</p>
+                                            <p class="font-bold mt-3 mb-1 text-gray-800">التحفيز وبناء العلاقات المهنية:</p>
+                                            <ul class="plan-list">
+                                                <li>رسالة تحفيزية أسبوعية.</li>
+                                                <li>إنشاء قناة تواصل لطرح الأفكار و الملاحظات.</li>
+                                                <li>تبادل الخبرات من خلال مشاركة أفضل الممارسات.</li>
+                                            </ul>
+                                            <p class="font-bold mt-3 mb-1 text-gray-800">الدعم عند التحديات:</p>
+                                            <ul class="plan-list">
+                                                <li>تخصيص وقت دوري لمناقشة التحديات.</li>
+                                                <li>إعداد وثيقة "أسئلة متكررة".</li>
+                                            </ul>
+                                        </td>
+                                        <td>رسالة تحفيزية أسبوعية، رصد التحديات، ملف "الأسئلة المتكررة"، قناة تواصل رقمية.</td>
+                                    </tr>
+                                    
+                                    <!-- المرحلة 3: التوثيق والمتابعة -->
+                                    <tr>
+                                        <td class="font-semibold" style="color: var(--color-dark-blue);">التوثيق والمتابعة</td>
+                                        <td>
+                                            <ul class="plan-list">
+                                                <li>تحليل البيانات لدعم القرار من خلال التقارير الأسبوعية لمقدمي خدمات دعم التميز المدرسي من قبل اللجنة التنفيذية.</li>
+                                                <li>تقديم التغذية الراجعة.</li>
+                                                <li>التوثيق الذكي والمستمر.</li>
+                                            </ul>
+                                        </td>
+                                        <td>نماذج إلكترونية، استبانات إلكترونية، أدوات توثيق رقمية.</td>
+                                    </tr>
+
+                                    <!-- المرحلة 4: قياس الأثر -->
+                                    <tr>
+                                        <td class="font-semibold" style="color: var(--color-dark-blue);">قياس الأثر</td>
+                                        <td>
+                                            <ul class="plan-list">
+                                                <li>تصميم أدوات قياس مبسطة.</li>
+                                                <li>مشاركة النتائج وربطها بالتوصيات.</li>
+                                            </ul>
+                                        </td>
+                                        <td>أدوات قياس.</td>
+                                    </tr>
+
+                                    <!-- المرحلة 5: التقرير الختامي -->
+                                    <tr>
+                                        <td class="font-semibold" style="color: var(--color-dark-blue);">التقرير الختامي</td>
+                                        <td>اعداد التقرير الختامي بهدف توثيق الدعم المقدم، وتحليل أثر الممارسات الإشرافية، وإبراز قصص النجاح، بما يدعم اتخاذ قرارات تطويرية مبنية على بيانات.</td>
+                                        
+                                        <td>تقرير رقمي.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </details>
+            </div>
+
+            <!-- 4. اللقاءات وورش العمل (تم تغيير الاسم) -->
+            <div id="tab-اللقاءات وورش العمل" class="tab-content bg-white p-6 rounded-xl shadow-lg">
+                <h2 class="text-2xl font-bold mb-4 border-b pb-2" style="color: var(--color-dark-blue);">اللقاءات وورش العمل</h2>
+                
+                <div class="space-y-4 mt-4">
+                    <!-- استخدام اللون البنفسجي للقاءات -->
+                    <div class="p-4 border-r-4 rounded-lg shadow-sm" style="border-color: var(--color-purple); background-color: #f9f5ff;">
+                        <h3 class="text-lg font-bold text-gray-800">ورشة العمل الأولى :  </h3>
+                        <p class="text-md text-gray-700 mt-2">
+                            <span class="font-semibold">التاريخ:</span> يوم الأحد 25-5-1447
+                        </p>
+                        <p class="text-md text-gray-700 mt-1">
+                            <span class="font-semibold">العنوان:</span> "التواصل الفعّال وتحليل الواقع-نحو دعمٍ يصنع الأثر
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. قياس الأثر (محدث بالرسوم البيانية) -->
+            <div id="tab-قياس الأثر" class="tab-content bg-white p-6 rounded-xl shadow-lg">
+                <h2 class="text-2xl font-bold mb-4 border-b pb-2" style="color: var(--color-dark-blue);">قياس الأثر</h2>
+                
+                <!-- تقرير ورشة العمل (تم حذف المحتوى السابق وأصبح هذا القسم هو البداية) -->
+                <div class="mt-6">
+                    <h3 class="text-xl font-bold mb-3" style="color: var(--color-dark-blue);">
+                        ورشة العمل: التواصل الفعّال وتحليل الواقع "نحو دعمٍ يصنع الأثر"
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed mb-6">
+                        تم اجراء استبانة لقياس الأثر في اللقاء الأول، وقد تم تحليل نتائجها، واعتمادها في تطوير خطة اللقاءات القادمة وتحسين جودة الدعم المقدّم عن بُعد بما يتوافق مع احتياجات المستفيدين. وجاءت أبرز مخرجاتها كما يلي:
+                    </p>
+
+                    <!-- 1. وضوح الأفكار (شريط) -->
+                    <div class="mb-10">
+                        <h4 class="font-bold text-lg mb-3 text-gray-800 border-r-4 pr-3" style="border-color: var(--color-light-blue);">1. وضوح الأفكار والأمثلة في اللقاء</h4>
+                        <p class="mb-4 text-gray-600">السؤال: ما مدى وضوح الأفكار والأمثلة المقدمة خلال اللقاء؟</p>
+                        
+                        <div class="flex flex-col space-y-3">
+                            <!-- عالي -->
+                            <div class="flex items-center">
+                                <span class="w-20 font-bold text-gray-700 text-sm">عالي</span>
+                                <div class="flex-1 bg-gray-200 rounded-full h-6 overflow-hidden relative">
+                                    <div class="bg-green-500 h-full text-xs text-white text-center flex items-center justify-center font-bold" style="width: 91.3%">91.3%</div>
+                                </div>
+                                <span class="w-24 text-gray-600 text-xs mr-2">(105 مشارِكة)</span>
+                            </div>
+                            <!-- متوسط -->
+                            <div class="flex items-center">
+                                <span class="w-20 font-bold text-gray-700 text-sm">متوسط</span>
+                                <div class="flex-1 bg-gray-200 rounded-full h-6 overflow-hidden relative">
+                                    <div class="bg-yellow-400 h-full text-xs text-black text-center flex items-center justify-center font-bold" style="width: 8.7%">8.7%</div>
+                                </div>
+                                <span class="w-24 text-gray-600 text-xs mr-2">(10 مشاركات)</span>
+                            </div>
+                            <!-- منخفض -->
+                            <div class="flex items-center">
+                                <span class="w-20 font-bold text-gray-700 text-sm">منخفض</span>
+                                <div class="flex-1 bg-gray-200 rounded-full h-6 overflow-hidden relative">
+                                    <div class="bg-red-400 h-full" style="width: 0%"></div>
+                                </div>
+                                <span class="w-24 text-gray-600 text-xs mr-2">لا توجد إجابة</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. التحديات -->
+                    <div class="mb-10">
+                        <h4 class="font-bold text-lg mb-3 text-gray-800 border-r-4 pr-3" style="border-color: var(--color-purple);">2. التحديات في تطبيق الدعم عن بُعد</h4>
+                        <p class="mb-4 text-gray-600">السؤال: ما أبرز التحديات التي قد تواجهك في تطبيق الدعم عن بُعد؟</p>
+                        
+                        <!-- الجدول (تمت إعادته) -->
+                        <div class="overflow-x-auto mb-6">
+                            <table class="w-full plan-table text-sm">
+                                <thead>
+                                    <tr>
+                                        <th class="w-12">م</th>
+                                        <th>الفئة المصنفة</th>
+                                        <th>العدد</th>
+                                        <th>النسبة</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>1</td><td>ضعف الاتصال/الإنترنت</td><td>16</td><td>13.91%</td></tr>
+                                    <tr><td>2</td><td>عدم تفاعل أو استجابة المدرسة</td><td>11</td><td>9.57%</td></tr>
+                                    <tr><td>3</td><td>ضغط العمل / الوقت</td><td>6</td><td>5.22%</td></tr>
+                                    <tr class="bg-yellow-50"><td>4</td><td>تحديات متنوعة (مقاومة التغيير، صعوبة التنظيم)</td><td>51</td><td>44.35%</td></tr>
+                                    <tr><td>5</td><td>الدعم حضوري</td><td>3</td><td>2.61%</td></tr>
+                                    <tr class="bg-green-50"><td>6</td><td>لا توجد تحديات</td><td>19</td><td>16.52%</td></tr>
+                                    <tr><td>7</td><td>إجابات فارغة</td><td>9</td><td>7.83%</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- الرسم البياني الشريطي -->
+                        <div class="space-y-4">
+                            <!-- Item 1 -->
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-sm font-bold text-gray-700">تحديات متنوعة (مقاومة التغيير، صعوبة التنظيم)</span>
+                                    <span class="text-sm font-bold text-purple-700">44.35%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-4">
+                                    <div class="h-4 rounded-full" style="width: 44.35%; background-color: var(--color-purple);"></div>
+                                </div>
+                            </div>
+                            <!-- Item 2 -->
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-sm font-bold text-gray-700">لا توجد تحديات</span>
+                                    <span class="text-sm font-bold text-green-600">16.52%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-4">
+                                    <div class="bg-green-500 h-4 rounded-full" style="width: 16.52%"></div>
+                                </div>
+                            </div>
+                            <!-- Item 3 -->
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-sm font-medium text-gray-700">ضعف الاتصال/الإنترنت</span>
+                                    <span class="text-sm font-medium text-gray-600">13.91%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-4">
+                                    <div class="bg-yellow-500 h-4 rounded-full" style="width: 13.91%"></div>
+                                </div>
+                            </div>
+                            <!-- Item 4 -->
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-sm font-medium text-gray-700">عدم تفاعل أو استجابة المدرسة</span>
+                                    <span class="text-sm font-medium text-gray-600">9.57%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-4">
+                                    <div class="bg-red-400 h-4 rounded-full" style="width: 9.57%"></div>
+                                </div>
+                            </div>
+                            <!-- Item 5 -->
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-sm font-medium text-gray-700">إجابات فارغة</span>
+                                    <span class="text-sm font-medium text-gray-600">7.83%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-4">
+                                    <div class="bg-gray-400 h-4 rounded-full" style="width: 7.83%"></div>
+                                </div>
+                            </div>
+                            <!-- Item 6 -->
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-sm font-medium text-gray-700">ضغط العمل / الوقت</span>
+                                    <span class="text-sm font-medium text-gray-600">5.22%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-4">
+                                    <div class="bg-orange-400 h-4 rounded-full" style="width: 5.22%"></div>
+                                </div>
+                            </div>
+                             <!-- Item 7 -->
+                             <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-sm font-medium text-gray-700">الدعم حضوري</span>
+                                    <span class="text-sm font-medium text-gray-600">2.61%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-4">
+                                    <div class="bg-blue-400 h-4 rounded-full" style="width: 2.61%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-50 p-4 rounded border-r-4 border-purple-400 text-sm leading-relaxed text-gray-700 mt-6">
+                            <p class="mb-2">أظهرت النتائج تنوعاً واضحاً، حيث شكلت <strong>التحديات المتنوعة</strong> النسبة الأكبر (44.35%)، مما يشير إلى حاجة الدعم عن بعد لحلول مرنة تتكيف مع كل مدرسة. كما أن نسبة 16.52% لا يواجهون تحديات، ويمكن الاستفادة منهم كنماذج.</p>
+                            <p>يبرز تحدي <strong>ضعف الإنترنت</strong> (13.91%) الحاجة لمواد غير متزامنة، بينما يستدعي <strong>ضعف تفاعل المدرسة</strong> (9.57%) تعزيز قنوات التواصل.</p>
+                            <p class="font-semibold mt-2 text-purple-700">وسوف يتم تناول هذه التحديات خلال اللقاءات وورش العمل القادمة بما يتناسب مع طبيعة المحتوى وأهدافه.</p>
+                        </div>
+                    </div>
+
+                    <!-- 3. الموضوعات القادمة -->
+                    <div class="mb-10">
+                        <h4 class="font-bold text-lg mb-3 text-gray-800 border-r-4 pr-3" style="border-color: var(--color-light-blue);">3. الموضوعات التي سوف يتم تناولها في اللقاءات القادمة</h4>
+                        <p class="mb-4 text-gray-600">السؤال: ما الموضوعات التي ترغب في تناولها في اللقاءات القادمة؟</p>
+                        
+                        <!-- الجدول (تمت إعادته) -->
+                        <div class="overflow-x-auto mb-6">
+                            <table class="w-full plan-table text-sm">
+                                <thead>
+                                    <tr>
+                                        <th class="w-12">م</th>
+                                        <th>الموضوع</th>
+                                        <th>العدد</th>
+                                        <th>النسبة</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="bg-blue-50"><td>1</td><td>أدوات رقمية للدعم عن بُعد</td><td>52</td><td>45.22%</td></tr>
+                                    <tr class="bg-blue-50"><td>2</td><td>تحليل البيانات</td><td>46</td><td>40.00%</td></tr>
+                                    <tr><td>3</td><td>خطط التحسين والتغذية الراجعة</td><td>5</td><td>4.35%</td></tr>
+                                    <tr><td>4</td><td>مهارات الدعم واتخاذ القرار</td><td>4</td><td>3.48%</td></tr>
+                                    <tr><td>5</td><td>النماذج التطبيقية الناجحة</td><td>2</td><td>1.74%</td></tr>
+                                    <tr><td>6</td><td>موضوعات تقنية وتحسينية متنوعة</td><td>6</td><td>5.22%</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- الرسم البياني الشريطي (الموضوعات - ملون) -->
+                        <div class="space-y-4">
+                            <!-- Item 1 -->
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-sm font-bold text-gray-800">أدوات رقمية للدعم عن بُعد</span>
+                                    <span class="text-sm font-bold text-purple-700">45.22%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-5">
+                                    <div class="h-5 rounded-full" style="width: 45.22%; background-color: var(--color-purple);"></div>
+                                </div>
+                            </div>
+                            <!-- Item 2 -->
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-sm font-bold text-gray-800">تحليل البيانات</span>
+                                    <span class="text-sm font-bold text-green-600">40.00%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-5">
+                                    <div class="bg-green-500 h-5 rounded-full" style="width: 40.00%;"></div>
+                                </div>
+                            </div>
+                            <!-- Item 3 -->
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-sm font-medium text-gray-700">موضوعات تقنية وتحسينية متنوعة</span>
+                                    <span class="text-sm font-medium text-yellow-600">5.22%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-3">
+                                    <div class="bg-yellow-500 h-3 rounded-full" style="width: 5.22%"></div>
+                                </div>
+                            </div>
+                            <!-- Item 4 -->
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-sm font-medium text-gray-700">خطط التحسين والتغذية الراجعة</span>
+                                    <span class="text-sm font-medium text-red-500">4.35%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-3">
+                                    <div class="bg-red-400 h-3 rounded-full" style="width: 4.35%"></div>
+                                </div>
+                            </div>
+                            <!-- Item 5 -->
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-sm font-medium text-gray-700">مهارات الدعم واتخاذ القرار</span>
+                                    <span class="text-sm font-medium text-orange-500">3.48%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-3">
+                                    <div class="bg-orange-400 h-3 rounded-full" style="width: 3.48%"></div>
+                                </div>
+                            </div>
+                             <!-- Item 6 -->
+                             <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-sm font-medium text-gray-700">النماذج التطبيقية الناجحة</span>
+                                    <span class="text-sm font-medium text-blue-500">1.74%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-3">
+                                    <div class="bg-blue-400 h-3 rounded-full" style="width: 1.74%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="text-sm text-gray-700 leading-relaxed mt-4">
+                            يتركز الاهتمام بشكل كبير حول <strong>الأدوات الرقمية</strong> و <strong>تحليل البيانات</strong> (بمجموع يفوق 85%)، مما يجعلهما أولوية قصوى في اللقاءات القادمة. كما ظهرت رغبة في الاطلاع على النماذج التطبيقية الناجحة لتعزيز تبادل الخبرات.
+                        </p>
+                    </div>
+
+                    <!-- 4. الأسئلة المستخلصة -->
+                    <div>
+                        <h4 class="font-bold text-lg mb-3 text-gray-800 border-r-4 pr-3" style="border-color: var(--color-dark-blue);">4. أبرز التساؤلات الواردة</h4>
+                        <p class="mb-4 text-sm text-gray-700">
+                            تم جمع الأسئلة وتنقيحها، وسيتم الإجابة على مجموعة منها في بداية <strong>اللقاء الثاني</strong>، ومعالجة البقية عبر محتوى اللقاءات القادمة. ومن أبرز هذه الأسئلة:
+                        </p>
+                        <ul class="list-disc pr-5 text-sm text-gray-700 space-y-2">
+                            <li>كيف يتم تحديد الأولوية في مؤشرات تقرير المدرسة الذاتي والخارجي؟</li>
+                            <li>كيفية قياس أثر البرامج المقدمة؟</li>
+                            <li>إذا تقدمت المدرسة ملحوظاً وتقاريرها لا تزال (انطلاق)، فكيف يُعدَّل التقرير؟</li>
+                            <li>هل عملية التقويم الخارجي اختيارية كما تعتقد بعض المدارس؟</li>
+                            <li>هل يوجد وسيلة تقويم مستمرة لأداء المعلمين بدلاً من التقويم كل ثلاث سنوات؟</li>
+                            <li>ما صعوبات تحليل بيانات الطلاب واتخاذ قرارات التحسين؟</li>
+                            <li>كيفية إعداد اللقاءات عن بعد؟</li>
+                            <li>التحديات التي تواجه المناطق النائية في الاتصال الفعال؟</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. الأسئلة المتكررة (جديد) -->
+            <div id="tab-الأسئلة المتكررة" class="tab-content bg-white p-6 rounded-xl shadow-lg">
+                <h2 class="text-2xl font-bold mb-4 border-b pb-2" style="color: var(--color-dark-blue);">الأسئلة المتكررة</h2>
+                <div class="space-y-4 mt-6">
+                    
+                    <!-- سؤال 1 -->
+                    <details class="group border border-gray-200 rounded-lg bg-white shadow-sm open:ring-2 open:ring-opacity-50" style="--tw-ring-color: var(--color-light-blue);">
+                        <summary class="flex justify-between items-center p-4 cursor-pointer bg-gray-50 hover:bg-gray-100 rounded-lg transition select-none">
+                            <h3 class="text-lg font-bold text-gray-800">كيف يتم تحديد الأولوية في مؤشرات تقرير المدرسة الذاتي والخارجي؟</h3>
+                            <svg class="accordion-icon w-6 h-6 text-gray-500 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </summary>
+                        <div class="p-6 border-t border-gray-200 text-gray-700">
+                            <p class="mb-2">يتم تحديد الأولوية في مؤشرات تقرير المدرسة الذاتي والخارجي من خلال:</p>
+                            <ul class="list-disc pr-5 mb-4 space-y-1">
+                                <li>تحليل نتائج آخر تقرير صادر عن هيئة تقويم التعليم والتدريب (تقرير التقويم الذاتي أو تقرير التقويم الخارجي).</li>
+                                <li>المواءمة بين مجالات التقويم الذاتي (الإدارة المدرسية – التعليم والتعلم – نواتج التعلم – البيئة المدرسية) ومجالات الممارسات الإشرافية (التدريس، نواتج التعلم، التوجيه الطلابي، والأنشطة المدرسية).</li>
+                                <li>تحديد المجالات والممارسات ذات الأداء المنخفض بوصفها "الأولويات العاجلة" لخطة التحسين.</li>
+                            </ul>
+                            <div class="overflow-x-auto">
+                                <table class="w-full plan-table text-sm font-bold text-center">
+                                    <thead>
+                                        <tr>
+                                            <th class="text-center bg-white">م</th>
+                                            <th class="text-center bg-white">المستوى</th>
+                                            <th class="text-center bg-white">أولوية المعالجة</th>
+                                            <th class="text-center bg-white">درجة الأولوية</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="bg-white">1</td>
+                                            <td class="bg-[#00B050] text-black">التميز</td>
+                                            <td class="bg-[#00B050] text-black">استدامة وابتكار</td>
+                                            <td class="bg-[#00B050] text-black">منخفض</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="bg-white">2</td>
+                                            <td class="bg-[#5B9BD5] text-black">التقدم</td>
+                                            <td class="bg-[#5B9BD5] text-black">تحسين مستمر</td>
+                                            <td class="bg-[#5B9BD5] text-black">متوسط</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="bg-white">3</td>
+                                            <td class="bg-[#FFC000] text-black">الانطلاق</td>
+                                            <td class="bg-[#FFC000] text-black">تحسينات كبيرة</td>
+                                            <td class="bg-[#FFC000] text-black">عالي</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="bg-white">4</td>
+                                            <td class="bg-[#FF0000] text-black">التهيئة</td>
+                                            <td class="bg-[#FF0000] text-black">تدخلات جوهرية</td>
+                                            <td class="bg-[#FF0000] text-black">عالي</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- سؤال 2 -->
+                    <details class="group border border-gray-200 rounded-lg bg-white shadow-sm open:ring-2 open:ring-opacity-50" style="--tw-ring-color: var(--color-light-blue);">
+                        <summary class="flex justify-between items-center p-4 cursor-pointer bg-gray-50 hover:bg-gray-100 rounded-lg transition select-none">
+                            <h3 class="text-lg font-bold text-gray-800">كيفية قياس أثر البرامج المقدمة؟</h3>
+                            <svg class="accordion-icon w-6 h-6 text-gray-500 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </summary>
+                        <div class="p-6 border-t border-gray-200 text-gray-700">
+                            <p class="mb-4">تتنوع طرق قياس الأثر، غير أننا سنركز على النموذج العالمي الأشهر في المجال التربوي: <strong>نموذج كيركباتريك (Kirkpatrick Model)</strong> بأبعاده الأربعة:</p>
+                            <div class="space-y-3">
+                                <div>
+                                    <h4 class="font-bold text-blue-600">1) ردّة الفعل (Reaction):</h4>
+                                    <p>قياس درجة رضا المشاركين عن البرنامج، وانطباعهم العام عن المحتوى، وطريقة التقديم، وملاءمة البيئة التدريبية وذلك لمعرفة مدى تقبّل المستفيدين للبرنامج باعتباره مؤشرًا أوليًا على نجاحه.</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-blue-600">2) التعلّم (Learning):</h4>
+                                    <p>قياس ما اكتسبه المشاركون من معارف ومهارات واتجاهات جديدة كنتيجة مباشرة للمشاركة في البرنامج وذلك للتأكد من حدوث التعلّم وليس فقط حضور البرنامج.</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-blue-600">3) السلوك (Behavior):</h4>
+                                    <p>قياس مدى انتقال التعلم إلى الأداء الفعلي في بيئة العمل، أي التغيير السلوكي الذي يحدث بعد التدريب وذلك للتأكد من أن ما تعلمه المشاركون انعكس على الممارسة.</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-blue-600">4) النتائج (Results):</h4>
+                                    <p>قياس الأثر النهائي للتدريب على مستوى المؤسسة أو البيئة التعليمية، مثل تحسن المؤشرات أو زيادة الكفاءة أو تقليل الفجوات وذلك لمعرفة قيمة التدريب الحقيقية وارتباطه بنتائج ملموسة.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- سؤال 3 -->
+                    <details class="group border border-gray-200 rounded-lg bg-white shadow-sm open:ring-2 open:ring-opacity-50" style="--tw-ring-color: var(--color-light-blue);">
+                        <summary class="flex justify-between items-center p-4 cursor-pointer bg-gray-50 hover:bg-gray-100 rounded-lg transition select-none">
+                            <h3 class="text-lg font-bold text-gray-800">إذا تقدمت المدرسة تقدمًا ملحوظًا وتقاريرها لا تزال (انطلاق)، فكيف يُعدَّل التقرير؟</h3>
+                            <svg class="accordion-icon w-6 h-6 text-gray-500 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </summary>
+                        <div class="p-6 border-t border-gray-200 text-gray-700">
+                            يتم تحديث التقرير بشكل تلقائي من قبل هيئة تقويم التعليم والتدريب وفي كل تحديث يوجد ما يوضح المؤشرات التي تم تحديث التقرير وفقا لها.
+                        </div>
+                    </details>
+
+                    <!-- سؤال 4 -->
+                    <details class="group border border-gray-200 rounded-lg bg-white shadow-sm open:ring-2 open:ring-opacity-50" style="--tw-ring-color: var(--color-light-blue);">
+                        <summary class="flex justify-between items-center p-4 cursor-pointer bg-gray-50 hover:bg-gray-100 rounded-lg transition select-none">
+                            <h3 class="text-lg font-bold text-gray-800">هل فعلًا عملية التقويم الخارجي غير إلزامية كما تعتقد بعض المديرات؟</h3>
+                            <svg class="accordion-icon w-6 h-6 text-gray-500 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </summary>
+                        <div class="p-6 border-t border-gray-200 text-gray-700">
+                            حسب ما ورد في دليل سياسات التقدير والاعتماد المدرسي الصادر من هيئة تقويم التعليم والتدريب، تبدأ المدرسة في عمليات التقويم الخارجي بعد استكمال متطلبات التقويم الذاتي، حيث يتم اعداد خطة توزيع المدارس على فرق التقويم الخارجي حسب الخطة التنفيذية للمركز الوطني للتقويم والتميز المدرسي، ويشكّل المركز فريقًا أو أكثر للتقويم الخارجي، ويحدد عدد أخصائيّ التقويم في الفريق وفقًا لعدد المراحل في المدرسة وحجمها، ثم يبدأ فريق التقويم الخارجي خطة الزيارة الميدانية للمدارس.
+                        </div>
+                    </details>
+
+                    <!-- سؤال 5 -->
+                    <details class="group border border-gray-200 rounded-lg bg-white shadow-sm open:ring-2 open:ring-opacity-50" style="--tw-ring-color: var(--color-light-blue);">
+                        <summary class="flex justify-between items-center p-4 cursor-pointer bg-gray-50 hover:bg-gray-100 rounded-lg transition select-none">
+                            <h3 class="text-lg font-bold text-gray-800">هل يوجد وسيلة تقويم مستمرة لأداء المعلمين من قبل جهات خارجية بدل التقويم كل ثلاث سنوات؟</h3>
+                            <svg class="accordion-icon w-6 h-6 text-gray-500 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </summary>
+                        <div class="p-6 border-t border-gray-200 text-gray-700">
+                            <p>حسب الدليل التنظيمي لمدارس التعليم العام، من المهام والمسؤوليات الوظيفية لـ (مدير المدرسة – وكيل المدرسة) مراجعة وتقويم أداء منسوبي المدرسة بشكل دوري وتقديم تغذية راجعة لهم.</p>
+                            <p class="mt-2 font-semibold text-blue-600">مقترح:</p>
+                            <p>من المقترحات الجيدة أن يتم تحديث بطاقة الملاحظة الصفية بما يتوافق مع مؤشرات التقويم المدرسي.</p>
+                        </div>
+                    </details>
+
+                    <!-- سؤال 6 -->
+                    <details class="group border border-gray-200 rounded-lg bg-white shadow-sm open:ring-2 open:ring-opacity-50" style="--tw-ring-color: var(--color-light-blue);">
+                        <summary class="flex justify-between items-center p-4 cursor-pointer bg-gray-50 hover:bg-gray-100 rounded-lg transition select-none">
+                            <h3 class="text-lg font-bold text-gray-800">ما أبرز الصعوبات التي تواجه المدرسة عند تحليل بيانات الطلاب واتخاذ قرارات التحسين؟</h3>
+                            <svg class="accordion-icon w-6 h-6 text-gray-500 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </summary>
+                        <div class="p-6 border-t border-gray-200 text-gray-700">
+                            <ul class="list-disc pr-5 space-y-2">
+                                <li>تفاوت جودة إدخال البيانات بين المعلمين، مما يؤدي أحيانًا إلى نقص المعلومات.</li>
+                                <li>ضعف مهارات تحليل البيانات لدى بعض المعلمين، خصوصًا في قراءة الأنماط وتفسير مؤشرات الأداء.</li>
+                                <li>غياب نظام موحد لتحليل النتائج؛ إذ تختلف آليات القراءة بين المواد، مما يجعل المقارنة واتخاذ قرار موحد أمرًا أقل وضوحًا.</li>
+                                <li>عدم ربط نتائج الطلاب بخطط التحسين بصورة عملية قابلة للتنفيذ، حيث تظل الإجراءات عامة وغير مرتبطة مباشرة بالبيانات.</li>
+                                <li>عدم كفاية الأدلة والشواهد في بعض الأحيان لدعم القرار، خاصة عند ضعف التوثيق.</li>
+                                <li>تحديات تقنية مثل: محدودية استخدام المنصات أو نقص مهارات استخدام أدوات التتبع الرقمية.</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <!-- سؤال 7 -->
+                    <details class="group border border-gray-200 rounded-lg bg-white shadow-sm open:ring-2 open:ring-opacity-50" style="--tw-ring-color: var(--color-light-blue);">
+                        <summary class="flex justify-between items-center p-4 cursor-pointer bg-gray-50 hover:bg-gray-100 rounded-lg transition select-none">
+                            <h3 class="text-lg font-bold text-gray-800">كيفية إعداد اللقاءات عن بعد؟</h3>
+                            <svg class="accordion-icon w-6 h-6 text-gray-500 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </summary>
+                        <div class="p-6 border-t border-gray-200 text-gray-700">
+                            <p class="mb-3">يتم إعداد اللقاءات عن بُعد بشكل منهجي يضمن وضوح الهدف وفاعلية التنفيذ، وذلك من خلال الخطوات التالية:</p>
+                            <ol class="list-decimal pr-5 space-y-2">
+                                <li>تحديد الهدف العام للقاء بحيث يكون محددًا وواضحًا، ويرتبط بموضوع يحتاجه المستفيدون.</li>
+                                <li>صياغة محاور اللقاء بدقة وترتيبها منطقيًا، مع التأكد أن كل محور يُسهم في تحقيق الهدف.</li>
+                                <li>بناء المحتوى باستخدام منهجية مناسبة.</li>
+                                <li>اختيار الوسائط الرقمية المناسبة (Teams – Zoom – اللقاءات في منصة مدرستي).</li>
+                                <li>إعداد أدوات التفاعل مثل: (أسئلة مفتوحة – نماذج سريعة – استطلاعات – لوحات رقمية Padlet/Mentimeter).</li>
+                                <li>تجهيز الأدلة والملفات مسبقًا مثل الملفات المشتركة.</li>
+                                <li>تحديد وقت اللقاء بدقة.</li>
+                                <li>إدارة اللقاء وفق نماذج اتصال فعّالة: مثل نموذج ATA للحوار.</li>
+                                <li>تحديد ما ينبغي تنفيذه، وآلية المتابعة، ومن الممكن استخدام استبانة قصيرة لقياس الأثر المباشر.</li>
+                            </ol>
+                        </div>
+                    </details>
+
+                    <!-- سؤال 8 -->
+                    <details class="group border border-gray-200 rounded-lg bg-white shadow-sm open:ring-2 open:ring-opacity-50" style="--tw-ring-color: var(--color-light-blue);">
+                        <summary class="flex justify-between items-center p-4 cursor-pointer bg-gray-50 hover:bg-gray-100 rounded-lg transition select-none">
+                            <h3 class="text-lg font-bold text-gray-800">هل يتم توصية المدرسة على إقامة برامج داعمة داخل المدرسة وبشكل مجدول؟</h3>
+                            <svg class="accordion-icon w-6 h-6 text-gray-500 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </summary>
+                        <div class="p-6 border-t border-gray-200 text-gray-700">
+                            يتم ذلك من خلال بناء المدرسة لخطة التحسين بعد تحليل واقع المدرسة باستخدام الاستمارة المخصصة لذلك.
+                        </div>
+                    </details>
+
+                    <!-- سؤال 9 -->
+                    <details class="group border border-gray-200 rounded-lg bg-white shadow-sm open:ring-2 open:ring-opacity-50" style="--tw-ring-color: var(--color-light-blue);">
+                        <summary class="flex justify-between items-center p-4 cursor-pointer bg-gray-50 hover:bg-gray-100 rounded-lg transition select-none">
+                            <h3 class="text-lg font-bold text-gray-800">التحديات التي تواجه بعض المناطق ليكون الاتصال فعالًا مثل المناطق النائية أو الظروف القاهرة؟</h3>
+                            <svg class="accordion-icon w-6 h-6 text-gray-500 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </summary>
+                        <div class="p-6 border-t border-gray-200 text-gray-700">
+                            <p class="font-bold mb-2">الحلول القابلة للتطبيق:</p>
+                            <ul class="list-disc pr-5 space-y-2">
+                                <li>تحميل المحتوى مسبقًا على الأجهزة لاستخدامه دون اتصال.</li>
+                                <li>استخدام تطبيقات وأدوات لا تحتاج إنترنت (PowerPoint – PDF – برامج أوفلاين).</li>
+                                <li><strong>تنويع قنوات التواصل:</strong>
+                                    <ul class="list-[circle] pr-5 mt-1 space-y-1 text-gray-600">
+                                        <li>الرسائل النصية (SMS).</li>
+                                        <li>الاتصال الهاتفي المباشر.</li>
+                                        <li>التسجيلات الصوتية.</li>
+                                        <li>مقاطع فيديو قصيرة.</li>
+                                    </ul>
+                                </li>
+                                <li>استخدام محتوى خفيف البيانات (صور – PDF – نصوص قصيرة).</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                </div>
+            </div>
+
+            <!-- 7. الأدوات المساندة (بتصميم الألوان الأربعة) -->
+            <div id="tab-الأدوات المساندة" class="tab-content bg-white p-6 rounded-xl shadow-lg">
+                <h2 class="text-2xl font-bold mb-4 border-b pb-2" style="color: var(--color-dark-blue);">الأدوات المساندة</h2>
+                
+                <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-6">
+                    
+                    <!-- الأداة الأولى: (الأزرق الفاتح) -->
+                    <div class="p-5 rounded-lg shadow-md border-r-4 flex flex-col h-full" style="background-color: #f0faff; border-color: var(--color-light-blue);">
+                        <h3 class="text-xl font-bold flex items-center mb-3" style="color: var(--color-light-blue);">
+                            <!-- أيقونة جديدة: فقاعة حوار -->
+                            <svg class="w-6 h-6 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.939L3 21l1.159-3.864A9.953 9.953 0 012 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
+                            الأسئلة المفتوحة
+                        </h3>
+                        <p class="text-md text-gray-700 leading-relaxed mt-2 flex-grow">
+                            <span class="font-semibold" style="color: var(--color-light-blue);">التعريف:</span> أداة تشخيصية نوعية تُستخدم لاستكشاف واقع المدرسة كما تراه هي، من خلال طرح أسئلة تحليلية مفتوحة.
+                        </p>
+                        <p class="text-md text-gray-700 leading-relaxed mt-3">
+                            <span class="font-semibold" style="color: var(--color-light-blue);">الهدف:</span> تهدف إلى الكشف عن عمق الفهم الذاتي للممارسات الإشرافية والتعليمية، وتساعد في تحديد مواطن القوة وفرص التحسين.
+                        </p>
+                        <p class="text-md text-gray-700 leading-relaxed mt-3 mb-4">
+                            <span class="font-semibold" style="color: var(--color-light-blue);">المنهجية:</span> تعتمد الأداة على منهجية تحليل الفجوة (Gap Analysis) من خلال مقارنة الإجابات.
+                        </p>
+                        
+                        <!-- زر الرابط المضاف للأداة الأولى -->
+                        <div class="pt-4 border-t border-blue-200 mt-auto">
+                            <a href="https://drive.google.com/file/d/1_Xs5Bbt6h_VnSNZGhxA2KJn9GLDJYL0C/view?usp=sharing" target="_blank" class="inline-flex items-center px-4 py-2 rounded-md text-white font-bold text-sm hover:opacity-90 transition-opacity shadow-sm w-full justify-center sm:w-auto" style="background-color: var(--color-light-blue);">
+                                <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                رابط الأداة
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- الأداة الثانية: (البنفسجي) -->
+                    <div class="p-5 rounded-lg shadow-md border-r-4 flex flex-col h-full" style="background-color: #f9f5ff; border-color: var(--color-purple);">
+                        <h3 class="text-xl font-bold flex items-center mb-3" style="color: var(--color-purple);">
+                            <!-- أيقونة جديدة: طائرة ورقية (كما في الصورة) -->
+                            <svg class="w-6 h-6 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
+                            بوصلة التحسين المدرسي
+                        </h3>
+                        <p class="text-md text-gray-700 leading-relaxed mt-2">
+                            <span class="font-semibold" style="color: var(--color-purple);">التعريف:</span> مستشار تربوي افتراضي مبني على نموذج GPT-5 ومصمم خصيصًا لتحليل واقع المدارس في ضوء النموذج الإشرافي.
+                        </p>
+                        <p class="text-md text-gray-700 leading-relaxed mt-3">
+                            <span class="font-semibold" style="color: var(--color-purple);">آلية العمل:</span>
+                        </p>
+                        <ul class="tool-tasks-list text-md text-gray-700 flex-grow mb-4">
+                            <li>قراءة بيانات المدرسة (الإجابات أو التقارير الميدانية).</li>
+                            <li>تحليلها وفق منهجية تحليل الفجوة (Gap Analysis).</li>
+                            <li>استخلاص الممارسات الفعلية والمتوقعة.</li>
+                            <li>تحديد الفجوة، منطقة القوة، ومجال التحسين.</li>
+                        </ul>
+
+                        <!-- زر الرابط المضاف للأداة الثانية -->
+                        <div class="pt-4 border-t border-purple-200 mt-auto">
+                            <a href="https://chatgpt.com/g/g-6912f233ebc481918120139d98c43193-bwsl-lthsyn-lmdrsy" target="_blank" class="inline-flex items-center px-4 py-2 rounded-md text-white font-bold text-sm hover:opacity-90 transition-opacity shadow-sm w-full justify-center sm:w-auto" style="background-color: var(--color-purple);">
+                                <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                                ChatGPT - بوصلة التحسين المدرسي
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- الأداة الثالثة (جاهزة): (الأزرق الداكن) -->
+                    <div class="p-5 rounded-lg shadow-md border-r-4" style="background-color: #f0f7ff; border-color: var(--color-dark-blue);">
+                        <h3 class="text-xl font-bold flex items-center mb-3" style="color: var(--color-dark-blue);">
+                            <!-- أيقونة جديدة: مربع (كما في الصورة) -->
+                            <svg class="w-6 h-6 ml-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M3 3a1 1 0 011-1h12a1 1 0 011 1v12a1 1 0 01-1 1H4a1 1 0 01-1-1V3zm1 1v10h10V4H4z" clip-rule="evenodd"></path></svg>
+                            (الأداة الثالثة)
+                        </h3>
+                        <p class="text-md text-gray-500 leading-relaxed mt-2">
+                            (أضف وصف الأداة الثالثة هنا)
+                        </p>
+                    </div>
+
+                    <!-- الأداة الرابعة (جاهزة): (الرمادي) -->
+                    <div class="p-5 rounded-lg shadow-md border-r-4" style="background-color: #f5f5f5; border-color: var(--color-grey);">
+                        <h3 class="text-xl font-bold flex items-center mb-3" style="color: var(--color-grey);">
+                             <!-- أيقونة جديدة: مجموعة (كما في الصورة) -->
+                            <svg class="w-6 h-6 ml-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.9 8.354a3 3 0 00-4.796 0 9 9 0 00-6.108 8.018 1 1 0 001.002.977h14.004a1 1 0 001.002-.977 9 9 0 00-6.108-8.018z"></path></svg>
+                            (الأداة الرابعة)
+                        </h3>
+                        <p class="text-md text-gray-500 leading-relaxed mt-2">
+                           (أضف وصف الأداة الرابعة هنا)
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- 8. لوحة البيانات -->
+            <div id="tab-لوحة البيانات" class="tab-content bg-white p-6 rounded-xl shadow-lg">
+                <h2 class="text-2xl font-bold mb-4 border-b pb-2" style="color: var(--color-dark-blue);">لوحة البيانات</h2>
+                
+                <!-- قسم إجمالي المدارس المدعومة -->
+                <div class="mb-10 p-4 rounded-xl border border-gray-200 bg-gray-50">
+                    <h3 class="text-xl font-bold mb-6 text-center" style="color: var(--color-dark-blue);">عدد المدارس التي يُقدم لها الدعم عن بعد</h3>
+                    <div class="flex flex-col md:flex-row items-center md:items-start justify-center md:space-x-12 md:space-x-reverse">
+
+                        <!-- الرسم البياني الإجمالي (Donut Chart) -->
+                        <div class="total-chart-container flex-shrink-0 mb-6 md:mb-0">
+                            <div class="total-chart-ring" style="background: conic-gradient(#00A651 100%, #e5e7eb 0);"> <!-- تم تعديل النسبة إلى 100% لتمثيل الإجمالي -->
+                                <!-- الدائرة الداخلية التي تحمل الرقم الإجمالي -->
+                                <div class="total-chart-inner" style="color: #00A651;">
+                                    <span class="text-4xl"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- تفصيل الأعداد -->
+                        <div class="flex flex-col space-y-4 text-right mt-4 md:mt-0">
+                            <!-- بنين -->
+                            <div class="flex items-center text-xl font-semibold">
+                                <span class="text-2xl ml-3 text-gray-800"></span>
+                                <span class="text-lg text-gray-600">بنين</span>
+                            </div>
+                            <!-- بنات -->
+                            <div class="flex items-center text-xl font-semibold">
+                                <span class="text-2xl ml-3 text-gray-800"></span>
+                                <span class="text-lg text-gray-600">بنات</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- قسم تفصيل المستويات -->
+                <h3 class="text-2xl font-bold mb-6 mt-10 border-b pb-2" style="color: var(--color-purple);">تفصيل المدارس حسب مستويات التصنيف</h3>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+
+                    <!-- مستوى التميز (أزرق سماوي/فاتح) -->
+                    <div class="flex flex-col items-center p-4 rounded-xl shadow-md bg-white border border-gray-100">
+                        <div class="w-full text-center py-2 px-1 rounded-t-lg font-bold text-white mb-4 text-lg" style="background-color: var(--color-light-blue);">
+                            مستوى التميز
+                        </div>
+                        <div class="level-ring" style="--ring-color: var(--color-light-blue);">
+                            <span class="level-ring-text"></span> <!-- العدد بدلاً من النسبة -->
+                        </div>
+                        <!-- التفصيل الافتراضي -->
+                        <div class="level-breakdown">
+                            <p><span></span> بنين | <span></span> بنات</p>
+                        </div>
+                    </div>
+
+                    <!-- مستوى التقدم (أزرق داكن) -->
+                    <div class="flex flex-col items-center p-4 rounded-xl shadow-md bg-white border border-gray-100">
+                        <div class="w-full text-center py-2 px-1 rounded-t-lg font-bold text-white mb-4 text-lg" style="background-color: var(--color-dark-blue);">
+                            مستوى التقدم
+                        </div>
+                        <div class="level-ring" style="--ring-color: var(--color-dark-blue);">
+                            <span class="level-ring-text"></span> <!-- العدد بدلاً من النسبة -->
+                        </div>
+                        <!-- التفصيل الاftراضي -->
+                        <div class="level-breakdown">
+                            <p><span></span> بنين | <span></span> بنات</p>
+                        </div>
+                    </div>
+
+                    <!-- مستوى الانطلاق (أخضر) -->
+                    <div class="flex flex-col items-center p-4 rounded-xl shadow-md bg-white border border-gray-100">
+                        <div class="w-full text-center py-2 px-1 rounded-t-lg font-bold text-white mb-4 text-lg" style="background-color: #10B981;">
+                            مستوى الانطلاق
+                        </div>
+                        <div class="level-ring" style="--ring-color: #10B981;">
+                            <span class="level-ring-text"></span> <!-- العدد بدلاً من النسبة -->
+                        </div>
+                        <!-- التفصيل الافتراضي -->
+                        <div class="level-breakdown">
+                            <p><span></span> بنين | <span></span> بنات</p>
+                        </div>
+                    </div>
+
+                    <!-- مستوى التهيئة (بيج/رمادي) -->
+                    <div class="flex flex-col items-center p-4 rounded-xl shadow-md bg-white border border-gray-100">
+                        <div class="w-full text-center py-2 px-1 rounded-t-lg font-bold text-white mb-4 text-lg" style="background-color: #CCB476;">
+                            مستوى التهيئة
+                        </div>
+                        <div class="level-ring" style="--ring-color: #CCB476;">
+                            <span class="level-ring-text"></span> <!-- العدد بدلاً من النسبة -->
+                        </div>
+                        <!-- التفصيل الافتراضي -->
+                        <div class="level-breakdown">
+                            <p><span></span> بنين | <span></span> بنات</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript للتحكم بالتبويبات -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabs = [
+                'الهدف العام',
+                'الأهداف التفصيلية',
+                'خطة الدعم عن بعد',
+                'اللقاءات وورش العمل',
+                'قياس الأثر',
+                'الأسئلة المتكررة',
+                'الأدوات المساندة',
+                'لوحة البيانات',
+                'زاوية من الميدان'
+            ];
+
+            const tabsContainer = document.getElementById('tabs-container');
+            let activeTabId = 'الهدف العام'; // التبويب النشط الافتراضي
+
+            // 1. إنشاء أزرار التبويب ديناميكياً
+            tabs.forEach(tabName => {
+                const button = document.createElement('button');
+                button.textContent = tabName;
+                button.id = `btn-${tabName}`;
+                button.classList.add(
+                    'tab-btn',
+                    'px-4', 'py-3', 
+                    'text-sm', 'sm:text-base',
+                    'font-medium',
+                    'text-gray-700',
+                    'transition', 'duration-300',
+                    'border-b-2', 'border-transparent',
+                    'hover:border-purple-300', // تأثير المرور باللون البنفسجي
+                    'hover:text-purple-700',
+                    'whitespace-nowrap'
+                );
+                
+                if (tabName === activeTabId) {
+                    button.classList.add('active');
+                }
+
+                button.addEventListener('click', () => {
+                    setActiveTab(tabName);
+                });
+
+                tabsContainer.appendChild(button);
+            });
+
+            // 2. وظيفة تبديل التبويبات
+            function setActiveTab(newTabId) {
+                const allContents = document.querySelectorAll('.tab-content');
+                allContents.forEach(content => {
+                    content.classList.remove('active');
+                });
+                
+                const allButtons = document.querySelectorAll('.tab-btn');
+                allButtons.forEach(button => {
+                    button.classList.remove('active');
+                });
+
+                activeTabId = newTabId;
+
+                const newContent = document.getElementById(`tab-${newTabId}`);
+                if (newContent) {
+                    setTimeout(() => {
+                        newContent.classList.add('active');
+                    }, 50);
+                }
+
+                const newButton = document.getElementById(`btn-${newTabId}`);
+                if (newButton) {
+                    newButton.classList.add('active');
+                }
+
+                // التمرير إلى منطقة المحتوى (لتحسين تجربة الجوال)
+                // document.getElementById('content-area').scrollIntoView({ behavior: 'smooth' });
+            }
+            
+            // --- تفعيل التبويب عند التحميل ---
+            // غيّر القيمة أدناه إذا أردت فتح تبويب آخر عند التحميل
+            // مثال: setActiveTab('لوحة البيانات');
+            setActiveTab(activeTabId); 
+        });
+    </script>
+</body>
+</html>
